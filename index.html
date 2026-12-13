@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CAD portfolio by Tyrone Thomas featuring parametric modeling, size configurations and simulation practice in Autodesk Fusion.">
+  <title>Tyrone Thomas — Fusion 360 CAD Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17201f;
+      --muted: #596360;
+      --paper: #f3f1e9;
+      --surface: #fffefa;
+      --line: #d5d8d1;
+      --accent: #bb512e;
+      --accent-dark: #783620;
+      --sage: #dce4dc;
+      --blue: #dce7ea;
+      --max: 1160px;
+      --radius: 4px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip-link { position: absolute; left: -9999px; top: 1rem; z-index: 10; background: var(--surface); padding: .75rem 1rem; }
+    .skip-link:focus { left: 1rem; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow, .micro, .nav a, .project-index, .step-index, .tag, .brand small {
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow { color: var(--accent-dark); margin: 0 0 1rem; }
+    .site-header { border-bottom: 1px solid var(--line); background: rgba(243,241,233,.96); }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { display: grid; gap: .08rem; line-height: 1.2; text-decoration: none; }
+    .brand strong { font-size: .95rem; letter-spacing: .11em; }
+    .brand small { color: var(--muted); font-size: .62rem; letter-spacing: .16em; }
+    .nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); }
+    .nav a { text-decoration: none; color: var(--muted); letter-spacing: .08em; }
+    .nav a:hover { color: var(--accent-dark); }
+    .nav .nav-cta { border-bottom: 1px solid var(--accent); color: var(--ink); padding-bottom: .3rem; }
+
+    .hero { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(4rem, 9vw, 7.5rem); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 1.25rem; font: 500 clamp(2.8rem, 6vw, 5.25rem)/.99 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .hero-copy { max-width: 570px; color: var(--muted); font-size: 1.1rem; }
+    .hero-actions { display: flex; align-items: center; gap: 1.4rem; margin-top: 2rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: white; text-decoration: none; font-weight: 700; font-size: .88rem; }
+    .text-link { color: var(--accent-dark); font-size: .9rem; font-weight: 700; text-underline-offset: 4px; }
+    .hero-note { margin: 2rem 0 0; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--muted); font-size: .86rem; }
+
+    .media-slot {
+      position: relative; display: grid; place-items: center; min-height: 430px; overflow: hidden;
+      border: 1px dashed #8c9690; background: var(--sage); color: #41524b; text-align: center;
+    }
+    .media-slot::before, .media-slot::after { content: ""; position: absolute; border: 1px solid rgba(23,32,31,.13); border-radius: 50%; }
+    .media-slot::before { width: 76%; aspect-ratio: 1; }
+    .media-slot::after { width: 55%; aspect-ratio: 1; }
+    .slot-copy { position: relative; z-index: 1; width: min(300px, 80%); padding: 1.2rem; background: rgba(243,241,233,.9); }
+    .slot-copy strong { display: block; margin: .25rem 0; font: 500 1.35rem/1.2 Georgia, serif; }
+    .slot-copy span { display: block; color: var(--muted); font-size: .83rem; }
+    .slot-number { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: white; font-size: .75rem; font-weight: 700; }
+    .slot-label { position: absolute; top: 1rem; left: 1rem; z-index: 1; padding: .35rem .55rem; background: var(--surface); color: var(--muted); }
+    .slot-corner { position: absolute; right: 1rem; bottom: 1rem; z-index: 1; color: rgba(23,32,31,.6); }
+
+    .proof-strip { background: var(--ink); color: #f7f5ec; }
+    .proof-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof-item { min-height: 112px; display: flex; flex-direction: column; justify-content: center; padding: 1.25rem; border-right: 1px solid rgba(255,255,255,.18); }
+    .proof-item:first-child { padding-left: 0; }
+    .proof-item:last-child { border: 0; }
+    .proof-item strong { font: 500 1.35rem/1.25 Georgia, serif; }
+    .proof-item span { margin-top: .3rem; color: #c6ceca; font-size: .79rem; }
+
+    section { scroll-margin-top: 1rem; }
+    .section { padding-block: clamp(4rem, 8vw, 7rem); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.25rem; }
+    h2 { max-width: 690px; margin-bottom: 0; font: 500 clamp(2.2rem, 4vw, 3.6rem)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .section-intro { max-width: 360px; margin: 0; color: var(--muted); font-size: .95rem; }
+    .work-list { display: grid; gap: 1.25rem; }
+    .project { display: grid; grid-template-columns: .95fr 1.05fr; background: var(--surface); border: 1px solid var(--line); }
+    .project:nth-child(even) { grid-template-columns: 1.05fr .95fr; }
+    .project:nth-child(even) .project-media { order: 2; }
+    .project-media { min-height: 390px; }
+    .project-media.jewelry { background: #e4e5dc; }
+    .project-media.drone { background: var(--blue); }
+    .project-body { align-self: center; padding: clamp(1.5rem, 4vw, 3rem); }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; color: var(--muted); }
+    .project-index { color: var(--accent-dark); }
+    h3 { margin-bottom: .7rem; font: 500 clamp(1.8rem, 3vw, 2.6rem)/1.1 Georgia, serif; letter-spacing: -.025em; }
+    .project-type { color: var(--muted); font-size: .88rem; }
+    .project-desc { max-width: 480px; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1.8rem; }
+    .tag { padding: .35rem .55rem; border: 1px solid var(--line); color: var(--muted); font-size: .62rem; letter-spacing: .08em; }
+    .project-detail { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .87rem; }
+    .project-detail strong { color: var(--ink); }
+    .project-detail p { margin: 0; color: var(--muted); }
+
+    .progression { background: #e9e7de; }
+    .progress-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #bfc5bd; }
+    .progress-step { padding: 1.3rem 1rem 0 0; }
+    .step-index { display: block; margin-bottom: 1.1rem; color: var(--accent-dark); }
+    .progress-step h3 { margin: 0 0 .4rem; font: 600 .95rem/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .progress-step p { max-width: 235px; margin: 0; color: var(--muted); font-size: .84rem; }
+
+    .capability-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 7vw, 7rem); }
+    .capability-layout > div:first-child p { max-width: 400px; margin-top: 1.25rem; color: var(--muted); }
+    .cap-list { border-top: 1px solid var(--line); }
+    .cap-row { display: grid; grid-template-columns: 48px 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+    .cap-num { color: var(--accent-dark); font: 500 1.15rem Georgia, serif; }
+    .cap-row h3 { margin: 0 0 .25rem; font: 600 1rem "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .cap-row p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .credentials { background: var(--sage); }
+    .credential-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 3rem; }
+    .credential-list { border-top: 1px solid #b8c3b9; }
+    .credential { display: grid; grid-template-columns: 94px 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid #b8c3b9; }
+    .credential time { color: var(--accent-dark); font-size: .77rem; font-weight: 700; }
+    .credential h3 { margin: 0 0 .2rem; font: 600 .98rem "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .credential p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .credential-note { align-self: end; max-width: 360px; padding: 1.2rem; border-left: 2px solid var(--accent); color: var(--muted); font-size: .89rem; }
+
+    .experience-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; }
+    .experience-layout > p { max-width: 360px; color: var(--muted); }
+    .experience-content { border-top: 1px solid var(--line); }
+    .experience-content h3 { margin: 0; padding: 1.1rem 0 .5rem; font: 600 1.05rem "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+    .experience-content p { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+    .transfer-list { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.2rem; padding: 1rem 0 1.25rem; border-top: 1px solid var(--line); }
+    .transfer-list span { color: var(--ink); font-size: .86rem; }
+    .transfer-list span::before { content: "↗"; margin-right: .5rem; color: var(--accent); }
+
+    .contact { padding-block: clamp(4rem, 8vw, 7rem); background: var(--accent-dark); color: white; }
+    .contact-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
+    .contact .eyebrow { color: #f2c0a7; }
+    .contact h2 { max-width: 700px; }
+    .contact p { max-width: 540px; margin: 1.1rem 0 0; color: #f2dbd1; }
+    .contact .button { border-color: white; background: white; color: var(--accent-dark); }
+    footer { padding-block: 1.25rem; background: #241c19; color: #ddd3cd; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; }
+    footer p { margin: 0; }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .header-inner { align-items: flex-start; padding-block: 1rem; }
+      .nav { flex-wrap: wrap; justify-content: end; gap: .65rem 1rem; }
+      .nav a { font-size: .65rem; }
+      .hero, .project, .project:nth-child(even), .capability-layout, .credential-layout, .experience-layout { grid-template-columns: 1fr; }
+      .hero { padding-block: 3.5rem; }
+      .hero-media { min-height: 330px; }
+      .project:nth-child(even) .project-media { order: 0; }
+      .project-media { min-height: 290px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .proof-inner { grid-template-columns: repeat(2, 1fr); }
+      .proof-item { min-height: 96px; border-bottom: 1px solid rgba(255,255,255,.18); }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:first-child { padding-left: 1.25rem; }
+      .proof-item:nth-child(n+3) { border-bottom: 0; }
+      .progress-grid { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
+      .contact-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .header-inner { display: block; }
+      .brand { margin-bottom: 1rem; }
+      .nav { justify-content: flex-start; }
+      .hero { gap: 2rem; }
+      h1 { font-size: clamp(2.55rem, 13vw, 3.4rem); }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: .9rem; }
+      .media-slot { min-height: 285px; }
+      .proof-item strong { font-size: 1.15rem; }
+      .progress-grid { grid-template-columns: 1fr 1fr; }
+      .credential { grid-template-columns: 72px 1fr; }
+      .transfer-list { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .identity{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;color:var(--muted);font-size:.9rem}.identity strong{font-size:1.1rem;color:var(--ink)}.identity img{width:80px;height:96px;object-fit:cover;object-position:center 30%;border-radius:4px}.cad-photo{margin:0;background:var(--surface);align-self:center;min-width:0}.cad-photo img{display:block;width:100%;height:auto}.cad-photo figcaption{padding:.7rem 1rem;color:var(--muted);font-size:.85rem}.cad-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.project:nth-child(even)>.cad-photo{order:2}@media(max-width:800px){.cad-pair{grid-template-columns:1fr}.project:nth-child(even)>.cad-photo{order:0}}
+.study-note{margin-top:2rem;max-width:760px}.study-note h3{font-size:1.5rem}.study-note p{color:var(--muted)}.button:disabled{cursor:default;opacity:.8}h1{font-size:clamp(2.5rem,4.8vw,4.2rem)}
+.course-intro{padding-top:.75rem}.course-marks{margin:.5rem 0 .75rem;padding-left:1.15rem;color:var(--muted);font-size:.84rem}.course-marks li{padding:.2rem 0}.course-marks strong{color:var(--ink);white-space:nowrap;margin-left:.35rem}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Tyrone Thomas portfolio home">
+        <strong>TYRONE THOMAS</strong><small>Fusion 360 · CAD Portfolio</small>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#process">Process</a><a href="#capabilities">Skills</a><a href="#training">Education</a><a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <div class="identity"><img src="images/tyrone.png" alt="Portrait of Tyrone Thomas"><div><strong>Tyrone Thomas</strong><br>CAD, CAM &amp; CAE · Ontario, Canada</div></div>
+        <h1 id="hero-title">Tyrone Thomas | CAD Designer</h1>
+        <p class="hero-copy">I build parametric models in Autodesk Fusion, refine their dimensions and proportions, and document the design decisions behind them.</p>
+        <div class="hero-actions"><a class="button" href="#work">View CAD projects</a><a class="text-link" href="#training">View education & training ↓</a></div>
+        
+      </div>
+      <figure class='cad-photo'><a href='images/cuff-model.png'><img src='images/cuff-model.png' alt='Three-quarter view of the open oval bracelet'></a><figcaption>Cride Bracelet · model shown in the Fusion Render workspace</figcaption></figure></section>
+
+    <div class="proof-strip" aria-label="Portfolio highlights">
+      <div class="wrap proof-inner">
+        <div class="proof-item"><strong>Fusion 360</strong><span>CAD/CAM/CAE course certificate</span></div>
+        <div class="proof-item"><strong>Parametric CAD</strong><span>Models, dimensions & configurations</span></div>
+        <div class="proof-item"><strong>Design iteration</strong><span>Fit, size & material variants</span></div>
+        <div class="proof-item"><strong>Field experience</strong><span>Utility service and installation</span></div>
+      </div>
+    </div>
+
+    <section class="wrap section" id="work" aria-labelledby="work-title">
+      <div class="section-head"><div><p class="eyebrow">Selected CAD work</p><h2 id="work-title">From sketches to configurable models.</h2></div><p class="section-intro">An independent bracelet design and a drone modeling exercise from my Fusion coursework.</p></div>
+      <div class="work-list">
+        <article class="project" aria-labelledby="bracelet-title">
+          <figure class='cad-photo'><a href='images/cuff-2d-sketch.png'><img src='images/cuff-2d-sketch.png' alt='Front view of the original bracelet sketch with construction lines and formula-driven dimensions'></a><figcaption>Original design · I use construction lines and driven dimensions to control the bracelet profile and opening.</figcaption></figure>
+          <div class="project-body">
+            <div class="project-meta"><span class="project-index">01 / CAD case study</span><span class="project-type">Independent project</span></div>
+            <h3 id="bracelet-title">Cride Bracelet</h3>
+            <p class="project-desc">I developed size variations of the original bracelet in Autodesk Fusion. A formula links the inside and outside widths, allowing me to adjust the dimensions without redrawing the profile. The medium and large models have outside widths of 72.4 mm and 79.1 mm, respectively.</p>
+            <div class="tag-row"><span class="tag">Fusion 360</span><span class="tag">Sketch-based modeling</span><span class="tag">Size configurations</span></div>
+            <div class="project-detail"><strong>Controlling size and proportion</strong><p>Named parameters control the band thickness, band width and bracelet opening. Configurations bring these settings together so I can explore different sizes, proportions and materials within one design.</p><p><a class="text-link" href="#process">See the sizing formulas and configurations ↓</a></p></div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="drone-title">
+          <figure class='cad-photo'><a href='images/flightfar.png'><img src='images/flightfar.png' alt='FlightFar solid geometry over the four rotor layout positions'></a><figcaption>FlightFar · construction circles mark the rotor positions, while the profile sketch defines the body outline beneath the developing model.</figcaption></figure>
+          <div class="project-body">
+            <div class="project-meta"><span class="project-index">02 / Course project</span><span class="project-type">Coursera · FlightFar</span></div>
+            <h3 id="drone-title">FlightFar drone project</h3>
+            <p class="project-desc">For this Coursera project, I used Autodesk Fusion to develop a drone model from a layout sketch. This view captures an intermediate stage, showing the relationship between the construction geometry and the solid model.</p>
+            <div class="tag-row"><span class="tag">Fusion 360</span><span class="tag">Course project</span><span class="tag">3D model</span></div>
+            <div class="project-detail"><strong>Building from sketches</strong><p>I used profile sketches, cuts, extrusions, surface offsets and trims to develop the model. The Fusion timeline records the sequence of features used to build the form.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="progression section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class='section-head'><div><p class='eyebrow'>Cride Bracelet</p><h2 id='process-title'>Adapting the bracelet for different sizes</h2></div><p class='section-intro'>I defined relationships between the original profile’s dimensions, then created named configurations to explore size and proportion.</p></div><div class='cad-pair'><figure class='cad-photo'><a href='images/parameters.png'><img src='images/parameters.png' alt='Fusion parameter table showing how band thickness controls inner width'></a><figcaption>InnerWidth = OvalWidth − 2 × BandThickness. The inside width updates automatically when I change the outside width or band thickness.</figcaption></figure><figure class='cad-photo'><a href='images/configurations.png'><img src='images/configurations.png' alt='Medium and large bracelet configurations showing oval width and material'></a><figcaption>Outside model widths are 72.4 mm for Medium and 79.1 mm for Large. The configuration table also records material choices.</figcaption></figure></div>
+        <div class="study-note"><h3>Exploring materials and behaviour under load</h3><p>I am exploring how the bracelet bends under load during fitting. I have set up static stress and nonlinear static stress studies using steel as the assigned material. I also ran an injection-molding study using Generic PP, a polypropylene material, to practise a polymer manufacturing workflow. Results from further studies will document the bracelet’s response with the selected materials and loading conditions.</p><p>The next planned revision introduces moving components. I will document their parts, materials and quantities in a bill of materials (BOM).</p></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="capability-layout">
+        <div><p class="eyebrow">CAD skills</p><h2 id="capabilities-title">Skills applied through project work.</h2><p>My bracelet design and drone coursework show how I use CAD tools to build geometry, develop variations and communicate design decisions.</p></div>
+        <div class="cap-list">
+          <div class="cap-row"><span class="cap-num">01</span><div><h3>Autodesk Fusion & learning new CAD tools</h3><p>Autodesk Fusion is my primary CAD tool. I also have earlier AutoCAD experience in 2D drafting from school and some exposure to Rhino. I am willing to learn other CAD software and build on the modeling and sketching concepts I already use.</p></div></div>
+          <div class="cap-row"><span class="cap-num">02</span><div><h3>Design iteration & configuration</h3><p>I use parameters and named configurations to develop size, proportion and material variations. My bracelet revisions show how I adapt a model to different fit requirements and design goals.</p></div></div>
+          <div class="cap-row"><span class="cap-num">03</span><div><h3>Dimensioned 2D sketching</h3><p>I use construction geometry, dimensions and formulas to define sketch profiles in Fusion. The bracelet sketch shows these relationships in the outer profile and opening.</p></div></div>
+          <div class="cap-row"><span class="cap-num">04</span><div><h3>CAM & manufacturing foundations</h3><p>My Fusion CAD/CAM/CAE coursework introduced CAM workflows. In my design practice, I consider clearance, thickness, materials, printability, assembly and casting requirements.</p></div></div>
+          <div class="cap-row"><span class="cap-num">05</span><div><h3>CAE & simulation practice</h3><p>My experience includes setting up static stress and nonlinear static stress studies and running a polymer injection-molding study. I am developing my understanding of how materials, loads and restraints affect results, with further work planned around bracelet fitting and high-purity materials.</p></div></div>
+          <div class="cap-row"><span class="cap-num">06</span><div><h3>3D printing & prototyping</h3><p>I prepare models for 3D printing and have hands-on experience operating a 3D printer.</p></div></div>
+          <div class="cap-row"><span class="cap-num">07</span><div><h3>File organization & revisions</h3><p>I organize project files and save updates as designs develop so I can refer back to earlier work. Named configurations help me keep track of the bracelet’s size and proportion variations.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="credentials section" id="training" aria-labelledby="training-title">
+      <div class="wrap credential-layout">
+        <div><p class="eyebrow">Education & training</p><h2 id="training-title">Training behind my design work.</h2></div>
+        <div>
+          <div class="credential-list">
+            <article class="credential"><time datetime="2020-10">OCT 2020</time><div><h3>Autodesk Fusion 360 Integrated CAD/CAM/CAE</h3><p>Coursera course certificate · Credential ID NTHNB4PJ3WA8</p></div></article>
+            <article class="credential"><time datetime="2017-01">JAN 2017</time><div><h3>Jewelry Design and Repair · Diploma with Highest Honours</h3><p>International Career School Canada · 92% lesson average</p><p class="course-intro">Selected subjects relevant to design and manufacturing</p><ul class="course-marks"><li>Casting <strong>100%</strong></li><li>Mold Making <strong>95%</strong></li><li>Jewelry Design <strong>100%</strong></li></ul></div></article>
+            <article class="credential"><time datetime="2021-02">FEB 2021</time><div><h3>Introduction to Project Management</h3><p>University of Waterloo</p></div></article>
+            <article class="credential"><span class="micro">University study</span><div><h3>University of London · Computer Science coursework</h3><p>Partial university studies in the BSc Computer Science (Data Science) programme, including first-year modules.</p><p class="course-intro">Selected completed modules and final marks</p><ul class="course-marks"><li>CM1015 Computational Mathematics <strong>71%</strong></li><li>CM1005 Introduction to Programming I <strong>72%</strong></li><li>CM1035 Algorithms and Data Structures I <strong>70%</strong></li></ul><p>These studies support my approach to mathematical relationships, logical problem-solving and structured design workflows.</p></div></article>
+          </div>
+          <p class="credential-note">My Fusion coursework covered sketching, modeling, sculpting, sheet metal, rendering, animation and technical drawings. It also introduced static stress simulation, CAM and 3D printing workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="experience" aria-labelledby="experience-title">
+      <div class="experience-layout">
+        <div><p class="eyebrow">Professional background</p><h2 id="experience-title">Practical experience in the field.</h2></div>
+        <div>
+          <p>Alongside my design work, I bring more than a decade of experience in utility field service. This work has developed my approach to accurate record keeping, troubleshooting, safe tool use and following installation procedures.</p>
+          <div class="experience-content"><h3>Transferable strengths</h3><div class="transfer-list"><span>Accurate service records</span><span>Safe tool handling</span><span>On-site troubleshooting</span><span>Independent work planning</span><span>Customer communication</span><span>Procedure-based installations</span></div></div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow">Next step</p><h2 id="contact-title">Let’s talk about a design role.</h2><p>I am interested in junior CAD, drafting and product design support roles. Review my CAD projects and résumé, or email me to discuss a design role.</p></div>
+        <div class="hero-actions"><a class="button" href="Tyrone_Thomas_CAD_Resume.pdf" download>Download résumé</a><a class="text-link" href="mailto:WorkByTroy@gmail.com">Email Tyrone</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><p>Tyrone Thomas · CAD portfolio</p><p>Designed in Autodesk Fusion.</p></div></footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
