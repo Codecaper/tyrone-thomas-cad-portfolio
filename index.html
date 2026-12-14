@@ -183,6 +183,10 @@
 .study-note{margin-top:2rem;max-width:760px}.study-note h3{font-size:1.5rem}.study-note p{color:var(--muted)}.button:disabled{cursor:default;opacity:.8}h1{font-size:clamp(2.5rem,4.8vw,4.2rem)}
 .course-intro{padding-top:.75rem}.course-marks{margin:.5rem 0 .75rem;padding-left:1.15rem;color:var(--muted);font-size:.84rem}.course-marks li{padding:.2rem 0}.course-marks strong{color:var(--ink);white-space:nowrap;margin-left:.35rem}
 </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -247,7 +251,7 @@
     <section class="progression section" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <div class='section-head'><div><p class='eyebrow'>Cride Bracelet</p><h2 id='process-title'>Adapting the bracelet for different sizes</h2></div><p class='section-intro'>I defined relationships between the original profile’s dimensions, then created named configurations to explore size and proportion.</p></div><div class='cad-pair'><figure class='cad-photo'><a href='images/parameters.png'><img src='images/parameters.png' alt='Fusion parameter table showing how band thickness controls inner width'></a><figcaption>InnerWidth = OvalWidth − 2 × BandThickness. The inside width updates automatically when I change the outside width or band thickness.</figcaption></figure><figure class='cad-photo'><a href='images/configurations.png'><img src='images/configurations.png' alt='Medium and large bracelet configurations showing oval width and material'></a><figcaption>Outside model widths are 72.4 mm for Medium and 79.1 mm for Large. The configuration table also records material choices.</figcaption></figure></div>
-        <div class="study-note"><h3>Exploring materials and behaviour under load</h3><p>I am exploring how the bracelet bends under load during fitting. I have set up static stress and nonlinear static stress studies using steel as the assigned material. I also ran an injection-molding study using Generic PP, a polypropylene material, to practise a polymer manufacturing workflow. Results from further studies will document the bracelet’s response with the selected materials and loading conditions.</p><p>The next planned revision introduces moving components. I will document their parts, materials and quantities in a bill of materials (BOM).</p></div>
+        <div class="study-note"><h3>Exploring materials and behaviour under load</h3><p>I am exploring how the bracelet bends under load during fitting. I have set up static stress and nonlinear static stress studies and an injection-molding study using Generic PP, a polypropylene material, to practise a polymer manufacturing workflow.</p><figure class="cad-photo study-result"><a href="images/bracelet-static-stress.png"><img src="images/bracelet-static-stress.png" alt="Fusion static stress safety-factor result for the small low-profile gold bracelet configuration"></a><figcaption>Static stress result for the Small – Low Profile Gold configuration. With a 5 N force in the reported load case and the listed restraints, the minimum safety factor is 2.438 against a target of 2.00. This indicates that the model remains above the selected yield-strength target under this study setup.</figcaption></figure><p>The next planned revision introduces moving components. I will document their parts, materials and quantities in a bill of materials (BOM).</p></div>
       </div>
     </section>
 
